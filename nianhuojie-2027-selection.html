@@ -133,8 +133,21 @@ main{padding:0 14px 50px;}.tabbar{margin:0 -14px;padding:10px 14px;}
 .mini{color:var(--ink);text-decoration:none}.mini:hover .mini-title{color:var(--red-700)}
 
 .history-tier{margin-left:8px;font-size:12px;font-weight:700;color:var(--red-800);background:rgba(180,30,40,.08);border-radius:999px;padding:2px 9px;white-space:nowrap}
+
+/* Native anchor fallback: reveal categories for no-script clients */
+.cat-block{display:block!important}
+
+.tabbar .tab{cursor:pointer}
+.tabbar .tab:target{outline:2px solid var(--red-700)}
+.cat-block:target{scroll-margin-top:78px}
 </style>
-</head>
+<style>.tabbar .tab{box-sizing:border-box;text-decoration:none}.cat-block{scroll-margin-top:78px}</style><style>
+/* Native anchor navigation fallback: CSS-only, no VPN/API/script dependency */
+.cat-block{display:block!important;scroll-margin-top:78px}
+.tabbar{position:sticky;top:0;z-index:30}
+.tab[href^="#cat-"]{text-decoration:none;color:inherit}
+.tab:focus-visible{outline:2px solid var(--red-700);outline-offset:2px}
+</style></head>
 <body>
 <header class="hero">
 <div class="hero-inner">
@@ -196,7 +209,7 @@ main{padding:0 14px 50px;}.tabbar{margin:0 -14px;padding:10px 14px;}
 <h2 class="sec-title">分品类店铺</h2>
 <p class="sec-sub">92家店铺 · 滋补30家 · 当前商品与去年年货节榜单独立展示</p>
 </section>
-<nav class="tabbar"><button class="tab active" data-cat="滋补">🪹 滋补 <span class="tab-n">30</span></button><button class="tab" data-cat="坚果">🌰 坚果 <span class="tab-n">10</span></button><button class="tab" data-cat="零食">🍫 零食 <span class="tab-n">19</span></button><button class="tab" data-cat="速食调味">🍲 速食调味 <span class="tab-n">8</span></button><button class="tab" data-cat="冲饮乳饮">🥛 冲饮乳饮 <span class="tab-n">17</span></button><button class="tab" data-cat="酒类">🍷 酒类 <span class="tab-n">8</span></button></nav>
+<nav class="tabbar"><a aria-label="滋补品类" class="tab active" data-cat="滋补" href="#cat-滋补">🪹 滋补 <span class="tab-n">30</span></a><a aria-label="坚果品类" class="tab" data-cat="坚果" href="#cat-坚果">🌰 坚果 <span class="tab-n">10</span></a><a aria-label="零食品类" class="tab" data-cat="零食" href="#cat-零食">🍫 零食 <span class="tab-n">19</span></a><a aria-label="速食调味品类" class="tab" data-cat="速食调味" href="#cat-速食调味">🍲 速食调味 <span class="tab-n">8</span></a><a aria-label="冲饮乳饮品类" class="tab" data-cat="冲饮乳饮" href="#cat-冲饮乳饮">🥛 冲饮乳饮 <span class="tab-n">17</span></a><a aria-label="酒类品类" class="tab" data-cat="酒类" href="#cat-酒类">🍷 酒类 <span class="tab-n">8</span></a></nav>
 <section class="cat-block active" id="cat-滋补">
 <h2 class="cat-title">🪹 滋补店铺</h2>
 <p class="cat-desc">原有滋补商家保留，新名单追加去重 · 共30家（其中30家已展示当前商品）· 按去年年货节TOP1达人K播成交区间由高到低排列，无正成交店铺置后</p>
@@ -972,16 +985,4 @@ main{padding:0 14px 50px;}.tabbar{margin:0 -14px;padding:10px 14px;}
   休食滋补年货节推荐清单 · 2027 年货节<br/>
   常规店铺按网页可见商品的已售数排序；荣锦本味、VEpiaopiao 为指定选品，非销量排序。手卡直播价和商品在售情况以实际为准。价格以实际页面为准。
 </footer>
-<script>
-document.querySelectorAll('.tab').forEach(function(t){
-  t.addEventListener('click', function(){
-    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');});
-    document.querySelectorAll('.cat-block').forEach(function(x){x.classList.remove('active');});
-    t.classList.add('active');
-    var el=document.getElementById('cat-'+t.dataset.cat);
-    if(el) el.classList.add('active');
-    window.scrollTo({top:document.querySelector('.tabbar').offsetTop-8,behavior:'smooth'});
-  });
-});
-</script>
 </body></html>
