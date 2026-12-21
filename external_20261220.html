@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>休食爆款笔记周榜 | 12.14 - 12.20</title>
+<style>
+:root {
+  --primary: #e07b39;
+  --primary-soft: #fff6ed;
+  --accent: #f0a868;
+  --bg: #ffffff;
+  --bg-soft: #fff9f3;
+  --text: #1e293b;
+  --text-soft: #64748b;
+  --border: #f2ddc8;
+  --radius: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+body { line-height: 1.55; -webkit-font-smoothing: antialiased; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 16px; }
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 28px 16px 18px;
+  background: linear-gradient(135deg, #fdeadb 0%, #fff8f2 100%);
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+.header h1 {
+  font-size: 28px;
+  color: var(--primary);
+  margin-bottom: 6px;
+  letter-spacing: 2px;
+}
+.header .subtitle { color: var(--text-soft); font-size: 13px; }
+.header .meta-banner {
+  display: inline-block;
+  background: #fff6ed;
+  border: 1px solid #f5cfae;
+  color: #c25f22;
+  padding: 6px 14px;
+  margin-top: 12px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+/* Hot Section */
+.hot-section {
+  background: linear-gradient(135deg, #fff6ed 0%, #fffaf5 100%);
+  border: 1px solid #f5cfae;
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 20px;
+}
+.hot-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #c25f22;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hot-subtitle {
+  font-size: 12px;
+  color: var(--text-soft);
+  margin-bottom: 12px;
+}
+.hot-row { display: flex; gap: 16px; flex-wrap: wrap; }
+.hot-col { flex: 1 1 280px; min-width: 0; }
+.hot-col h3 {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+/* 热点词云 */
+.kw-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+.kw-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: #fff;
+  border: 1px solid #f5cfae;
+  color: #555;
+  cursor: default;
+}
+.kw-chip.up { border-color: #e07b39; color: #e07b39; font-weight: 500; }
+.kw-chip.up-strong { background: #e07b39; color: #fff; border-color: #e07b39; font-weight: 600; }
+.kw-chip .arrow { font-size: 10px; }
+
+/* 热点笔记榜（横向滚动 + 大卡 + 完整标题） */
+.hot-notes-row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
+.hot-notes-row::-webkit-scrollbar { height: 6px; }
+.hot-notes-row::-webkit-scrollbar-track { background: #fbdcc4; border-radius: 3px; }
+.hot-notes-row::-webkit-scrollbar-thumb { background: #e07b39; border-radius: 3px; }
+.hot-note-card {
+  flex: 0 0 150px;
+  scroll-snap-align: start;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+  transition: transform .15s;
+  display: flex;
+  flex-direction: column;
+}
+.hot-note-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(255,107,53,.15); }
+.hot-note-cover {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: #f5f5f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24' fill='none' stroke='%23ccc' stroke-width='2'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='M21 15l-5-5L5 21'/%3E%3C/svg%3E") center/30px no-repeat;
+  object-fit: cover;
+  display: block;
+}
+.hot-note-title {
+  font-size: 12px;
+  padding: 8px 10px 10px;
+  line-height: 1.5;
+  color: #333;
+  word-break: break-all;
+  flex: 1;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 0 12px;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--text-soft);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .15s;
+}
+.tab-btn:hover { background: #f0f0f0; }
+.tab-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* Note Grid */
+.note-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+@media (min-width: 768px) {
+  .note-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+}
+
+/* 加载更多按钮 */
+.load-more-wrap { text-align: center; padding: 24px 16px 8px; }
+.load-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 28px;
+  background: #fff;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+}
+.load-more-btn:hover { background: var(--primary); color: #fff; }
+.load-more-btn:disabled { opacity: .4; cursor: not-allowed; background: #f5f5f5; border-color: #ddd; color: #999; }
+.load-more-hint { color: var(--text-soft); font-size: 12px; margin-top: 8px; }
+.note-card {
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition: transform .15s, box-shadow .15s;
+}
+.note-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,.08);
+}
+.note-cover {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: #f5f5f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 24 24' fill='none' stroke='%23ccc' stroke-width='1.5'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='M21 15l-5-5L5 21'/%3E%3C/svg%3E") center/40px no-repeat;
+  object-fit: cover;
+  display: block;
+  position: relative;
+}
+.note-type-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: rgba(0,0,0,.55);
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+.note-body {
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.note-title {
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 500;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.note-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-soft);
+  flex-wrap: wrap;
+}
+.note-meta .author { color: var(--primary); font-weight: 500; max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note-meta .cat-tag {
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+}
+.note-link {
+  margin-top: auto;
+  font-size: 11px;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Empty */
+.empty {
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 24px 16px;
+  color: #aaa;
+  font-size: 11px;
+  margin-top: 24px;
+}
+
+.summary-cards { display:flex; flex-direction:column; gap:10px; margin:0 0 18px; }
+.summary-card { display:flex; gap:10px; background:#fff; border:1px solid #f5cfae;
+  border-left:4px solid #e07b39; border-radius:8px; padding:12px 14px; }
+.summary-icon { font-size:22px; line-height:1.2; }
+.summary-title { font-weight:700; font-size:14px; color:#c25f22; margin-bottom:4px; }
+.summary-desc { font-size:12.5px; line-height:1.75; color:#555; }
+.tabbar { position:sticky; top:0; z-index:50; display:flex; gap:8px; flex-wrap:wrap;
+  background:rgba(255,250,245,.96); backdrop-filter:blur(8px);
+  padding:10px 2px; margin:4px 0 6px; border-bottom:1px solid #f5cfae; }
+.tab-btn { border:1px solid #f5cfae; background:#fff; color:#b3600f; cursor:pointer;
+  font-size:13px; font-weight:600; padding:7px 16px; border-radius:999px;
+  font-family:inherit; transition:all .15s; }
+.tab-btn:hover { background:#fff6ed; }
+.tab-btn.on { background:#e07b39; color:#fff; border-color:#e07b39; }
+.cat-section { margin:26px 0 0; }
+.cat-section.hide { display:none; }
+.cat-head { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;
+  border-bottom:2px solid #f5cfae; padding-bottom:8px; margin-bottom:6px; }
+.cat-head h2 { margin:0; font-size:17px; color:#c25f22; }
+.cat-sub { font-size:11.5px; color:#a98; }
+.cat-tags { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0 12px; }
+.cat-tag-chip { background:#fdeadb; color:#b3600f; font-size:11px; padding:3px 9px;
+  border-radius:999px; border:1px solid #f5cfae; }
+.cat-insight { background:#fff8e6; border-left:4px solid #f0b429; border-radius:6px;
+  padding:10px 12px; margin:0 0 14px; font-size:12px; line-height:1.75; color:#6b5514; }
+.card-rank { position:absolute; left:6px; top:6px; width:22px; height:22px; border-radius:50%;
+  background:rgba(0,0,0,.55); color:#fff; font-size:11px; font-weight:700;
+  display:flex; align-items:center; justify-content:center; }
+.rank-gold { background:#E6A817; } .rank-silver { background:#9AA3AC; } .rank-bronze { background:#C1803F; }
+.card-shop { font-size:11px; color:#e07b39; margin-top:2px; white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis; }
+.card-factors { display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-top:6px; }
+.factor-pill { background:#f6f1ea; color:#7a6a55; font-size:10px; padding:2px 7px; border-radius:4px; }
+.carrier-badge { font-size:10px; padding:2px 7px; border-radius:4px; background:#eef5ee;
+  color:#2E7D32; margin-left:auto; }
+.cover-fallback { width:100%; aspect-ratio:3/4; display:flex; align-items:center;
+  justify-content:center; background:linear-gradient(135deg,#fdeadb,#f5cfae);
+  color:#b3763c; font-size:11px; }
+.note-stat { font-size:10px; color:#bbb; margin-top:3px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <h1>休食爆款笔记周榜 · 12.14 - 12.20</h1>
+    <div class="subtitle">休闲零食 × 粮油调味 · 本周新发商品笔记 · 小红书休食行业趋势</div>
+    <div class="meta-banner">📅 笔记发布于 12.14–12.20 · 各类目 TOP60 · 点击卡片看笔记原文</div>
+  </header>
+
+  <h2 style="font-size:16px;color:#c25f22;margin:6px 0 10px;">📊 本周洞察总结</h2>
+  <div class="summary-cards">
+    <div class="summary-card"><div class="summary-icon">🍿</div><div class="summary-body"><div class="summary-title">零食 · 夏威夷果开壳内容爆炸，榜首 9.5 万刷新纪录</div><div class="summary-desc">本周上榜集中在 糕点/点心（18 席）、山核桃/坚果/炒货（17 席）、巧克力（8 席）；「夏威夷果开壳」单主题 9 篇集中爆发并包揽前五中三席，榜首 9.5 万刷新零食榜纪录，可重点参考高排名笔记的封面与标题写法。</div></div></div><div class="summary-card"><div class="summary-icon">🥫</div><div class="summary-body"><div class="summary-title">粮油调味 · 调味品/果酱/沙拉最密集，综艺同款酱夺冠</div><div class="summary-desc">本周上榜集中在 调味品/果酱/沙拉（38 席）、食用油/调味油（16 席）、烘焙原料/辅料/半成品/食品添加剂（6 席）；榜首「中餐厅同款泰下饭酱」1.8 万断层夺冠，食用油连续第二周 16 席，可重点参考高排名笔记的封面与标题写法。</div></div></div>
+  </div>
+
+  <div class="tabbar" id="tabbar"></div>
+
+  <div id="sections"></div>
+
+  <footer class="footer">
+    休食行业周度笔记榜 · 统计口径：笔记发布时间落在 12.14–12.20 的商家商品笔记，按当周带货表现排序<br>
+    🍊 榜单用于内容选题参考，封面/标题/打法角度均可借鉴；排名反映相对表现，不代表绝对体量
+  </footer>
+</div>
+
+<script>
+const GROUPS = [{"key": "snack", "icon": "🍿", "name": "休闲零食", "desc": "零食/坚果/特产"}, {"key": "sauce", "icon": "🥫", "name": "粮油调味", "desc": "调味/果酱·烘焙原料·食用油"}];
+const DATA = {"snack": [{"note_id": "6b21189b000000000e0034db", "title": "🔓夏威夷果开壳自由！原来只差这一条缝", "note_type": "2", "author": "疆果小铺", "shop": "梦梦零食屋的店", "cat": "休闲零食", "third": "山核桃/坚果/炒货", "fid": "1040g2sg328pivcqsj2fg5qjg5rcks7067al2elo", "date": "2026-12-15", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 1}, {"note_id": "6b1f6279000000001300b0f0", "title": "还有7天就不是这个定价了", "note_type": "1", "author": "食客准备", "shop": "食客准备的店", "cat": "休闲零食", "third": "糕点/点心", "fid": "notes_pre_post/1040g3k8328oaucojiof05p2hrafkmmpae3l5db8", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 2}, {"note_id": "6b23bcc2000000000401ae33", "title": "🔓告别暴力开壳‼️夏威夷果就该这么吃～", "note_type": "2", "author": "疆果小铺", "shop": "梦梦零食屋的店", "cat": "休闲零食", "third": "山核桃/坚果/炒货", "fid": "1040g008328sehltc2k0g5qjg5rcks706sp6k8u0", "date": "2026-12-17", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 3}, {"note_id": "6b1f7b88000000000e001536", "title": "62岁奶奶的休闲小食✨", "note_type": "2", "author": "RUIXUE零食屋", "shop": "RUIXUE零食屋的店", "cat": "休闲零食", "third": "山核桃/坚果/炒货", "fid": "1040g008328o6ectc2q305o1u8e1g93l5vuq1f78", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 4}, {"note_id": "6b2105120000000026012b75", "title": "万万没想到！！只是给夏威夷果开了一条缝……", "note_type": "2", "author": "麦麦很会吃", "shop": "梦梦零食屋的店", "cat": "休闲零食", "third": "山核桃/坚果/炒货", "fid": "1040g2sg328pot9k7iueg5q22l4smr9oa1bpimh8", "date": "2026-12-15", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 5}, {"note_id": "6b24da39000000000902e45f", "title": "🔓夏威夷果开壳自由！原来只差这一条缝", "note_type": "2", "author": "小田解馋小铺日记", "shop": "梦梦零食屋的店", "cat": "休闲零食", "third": "山核桃/坚果/炒货", "fid": "1040g2sg328teh56e3i3g5qia33v3vd01o11bee0", "date": "2026-12-18", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 6}, {"note_id": "6b248ddb000000001b02815b", "title": "为什么说欧美商人恨透了云南农民⁉️", "note_type": "2", "author": "疆果小铺", "shop": "梦梦零食屋的店", "cat": "休闲零食", "third": "山核桃/坚果/炒货", "fid": "1040g008328tc9slaike05qjg5rcks706fd7c0bo", "date": "2026-12-18", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 7}, {"note_id": "6b223dd1000000000d0052b6", "title": "定价4R+，顾客祝我永远不死", "note_type": "1", "author": "食客准备", "shop": "食客准备的店", "cat": "休闲零食", "third": "糕点/点心", "fid": "notes_pre_post/1040g3k0328qtgn8u2i205p2hrafkmmpa3ff8j5o", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 8}, {"note_id": "6b24f2c3000000002501c0fb", "title": "地址自己填，抢到算你的😭", "note_type": "1", "author": "临安山野集", "shop": "临安山野集的店", "cat": "休闲零食", "third": "山核桃/坚果/炒货", "fid": "notes_pre_post/1040g3k8328top7bh2u7049mbcrhkqu4cl9j3fb8", "date": "2026-12-18", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 9}, {"note_id": "6b23cfe5000000001003f459", "title": "因为评价比较高，榴莲千层被选中年终补贴", "note_type": "1", "author": "桃喜千层", "shop": "桃喜品质千层甜品店的店", "cat": "休闲零食", "third": "低温糕点", "fid": "notes_pre_post/1040g3k0328rhfn5jj02g5orpj36nrd89kb0usag", "date": "2026-12-17", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 10}, {"note_id": "6b22023c0000000013005e04", "title": "万万没想到‼️只是给夏威夷果开了一条缝……", "note_type": "2", "author": "疆果小铺", "shop": "梦梦零食屋的店", "cat": "休闲零食", "third": "山核桃/坚果/炒货", "fid": "1040g2sg328qsr7mbj8705qjg5rcks706d00va78", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 11}, {"note_id": "6b1f5e2d0000000006026128", "title": "🎄潘娜托尼圣诞大礼包余量来啦～", "note_type": "1", "author": "白房子咖啡", "shop": "白房子咖啡的店", "cat": "休闲零食", "third": "糕点/点心", "fid": "1040g2sg328oa7h7miu604a7jurmgggu5kog7v1o", "date": "2026-12-14", "plays": ["礼赠场景", "节令场景"], "carrier": "🖼️ 图文", "rank": 12}, {"note_id": "6b1faf48000000002802335c", "title": "临时上架50只粉玉草莓山竹千层", "note_type": "1", "author": "桃喜品质千层甜品店", "shop": "桃喜品质千层甜品店的店", "cat": "休闲零食", "third": "糕点/点心", "fid": "1040g008328ok8g05ic005nqopb209feqrsoh7q0", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 13}, {"note_id": "6b2142f0000000000901a883", "title": "刷到的姐妹自己去填地址吧。。。。", "note_type": "1", "author": "麦团团Bake", "shop": "食客准备的店", "cat": "休闲零食", "third": "糕点/点心", "fid": "1040g2sg328ptbgtc2ua05qnnm9sh8r05li6kjko", "date": "2026-12-15", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 14}, {"note_id": "6b210020000000000401d5ae", "title": "不加盐牛脆条，20后小孩练咀嚼必选！", "note_type": "1", "author": "卓正严选", "shop": "卓正严选的店", "cat": "休闲零食", "third": "肉干/肉脯/卤味零食", "fid": "spectrum/1040g0k0328psn1suic105p6j0ug2ovvpc3sk8h0", "date": "2026-12-15", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 15}, {"note_id": "6b1ff33f000000000202d433", "title": "跟大家说一下，车厘子山竹奶冻5折随时结束", "note_type": "1", "author": "桃喜品质千层甜品店", "shop": "桃喜品质千层甜品店的店", "cat": "休闲零食", "third": "低温糕点", "fid": "notes_pre_post/1040g3k0328oshald2a205nqopb209feqt7ppc90", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 16}, {"note_id": "6b220d55000000001401aa85", "title": "找到两个轻负担、高营养零食！3岁以上可以", "note_type": "1", "author": "卓正儿保 DISTINCT CHILDCARE", "shop": "卓正严选的店", "cat": "休闲零食", "third": "肉干/肉脯/卤味零食", "fid": "spectrum/1040g0k0328qub05sie005opk35d6bir3pj68kd0", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 17}, {"note_id": "6b228257000000000202f8a3", "title": "我不允许还有人没买到85元600g的瑞士莲!!!", "note_type": "1", "author": "Lindt瑞士莲软心巧克力", "shop": "Lindt瑞士莲软心巧克力的店", "cat": "休闲零食", "third": "巧克力", "fid": "1040g008328rc5koeie0g5p7kog11mf6b1k1dr8o", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 18}, {"note_id": "6b2324f3000000001203b1ee", "title": "费列罗金砖真的很香～", "note_type": "1", "author": "欧莎贸易食品供应链", "shop": "欧莎贸易食品供应链的店", "cat": "休闲零食", "third": "巧克力", "fid": "note_pre_post_uhdr/1040g3r0328rprv4q2o2049e9dikahmlia9c1tco", "date": "2026-12-17", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 19}, {"note_id": "6b1fa104000000000f0285ce", "title": "为什么说欧美商人恨透了云南农民?", "note_type": "2", "author": "惠惠零食铺", "shop": "惠惠零食铺的店", "cat": "休闲零食", "third": "山核桃/坚果/炒货", "fid": "1040g2sg328oikkpciq005qibd82jnl01mva6vko", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 20}, {"note_id": "6b1f8374000000000401ee6c", "title": "在新疆卖杏仁粉被差评！看订单我惊呆了", "note_type": "2", "author": "新疆尼勒克黑蜂蜂蜜", "shop": "新疆尼勒克黑蜂蜂蜜的店", "cat": "休闲零食", "third": "山核桃/坚果/炒货", "fid": "spectrum/1040g34o328oeu3ua2c105nikfbu087h7absnkr8", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 21}, {"note_id": "6b21244c0000000004026fb2", "title": "粉玉草莓山竹延迟上架，5折先补给大家", "note_type": "1", "author": "桃喜千层", "shop": "桃喜品质千层甜品店的店", "cat": "休闲零食", "third": "糕点/点心", "fid": "notes_pre_post/1040g3k0328q1m8n33k1g5orpj36nrd8998s3hro", "date": "2026-12-15", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 22}, {"note_id": "6b1f52cc0000000014023710", "title": "才29.9！！这么好看的圣诞礼物居然被我挖到啦", "note_type": "1", "author": "曲奇研究员（疯狂摸鱼版）", "shop": "臻江味臻选零食的店", "cat": "休闲零食", "third": "饼干/膨化", "fid": "1040g2sg328ul0po62ee05pj9c2b0u8g2lm2fqao", "date": "2026-12-14", "plays": ["礼赠场景", "节令场景"], "carrier": "🖼️ 图文", "rank": 23}, {"note_id": "6b1f84ad000000001300458f", "title": "🚨金奖潘娜托尼再卖 7 天就下架！库存不多", "note_type": "1", "author": "Lento 慢拍烘焙", "shop": "Lento 慢拍烘焙的店", "cat": "休闲零食", "third": "糕点/点心", "fid": "1040g008328of1jitis005qb3fgt7i96ugsuk2r8", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 24}, {"note_id": "6b225244000000000f030977", "title": "终于明白夏威夷果为什么要专门开条缝了……", "note_type": "2", "author": "梦梦零食屋", "shop": "梦梦零食屋的店", "cat": "休闲零食", "third": "山核桃/坚果/炒货", "fid": "1040g2sg328qsr1ul3i9g5q3a9sojfncjtsalc08", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 25}, {"note_id": "6b217a2c000000000a03e762", "title": "去到一线揭秘夏威夷果是怎么生产加工的！", "note_type": "2", "author": "不山", "shop": "不山旗舰店", "cat": "休闲零食", "third": "山核桃/坚果/炒货", "fid": "frame/2/110/0/01eb2177282d5451001000000001a27ab98a3c_0.jpg", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 26}, {"note_id": "6b229e83000000000b03bfe9", "title": "感谢大家喜欢，第一批粉玉草莓山竹5折", "note_type": "1", "author": "桃喜品质千层甜品店", "shop": "桃喜品质千层甜品店的店", "cat": "休闲零食", "third": "糕点/点心", "fid": "notes_pre_post/1040g3k8328rfqk2s2e205nqopb209feq0cvj0vo", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 27}, {"note_id": "6b263bfa0000000015024106", "title": "通知你们了，能薅多少包看各位手速了😂", "note_type": "1", "author": "大辰临安山核桃", "shop": "大辰临安山核桃的店", "cat": "休闲零食", "third": "山核桃/坚果/炒货", "fid": "1040g2sg328v08iu92us04a4n9d3d04buiv6s4og", "date": "2026-12-19", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 28}, {"note_id": "6b21ffa2000000000d03bb78", "title": "现在的00后对6块钱没有什么概念吗", "note_type": "2", "author": "雪花小酥", "shop": "喜XL乐杂货铺的店", "cat": "休闲零食", "third": "饼干/膨化", "fid": "1040g2sg328qsk3goiu705qaid5ato5qstv0pke8", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 29}, {"note_id": "6b21095b0000000026013df7", "title": "大事很妙丨一个2r的迪拜软曲奇！直接邮", "note_type": "1", "author": "Layer by Layer🍒", "shop": "Layer by Layer的店", "cat": "休闲零食", "third": "糕点/点心", "fid": "spectrum/1040g34o328pufvb9ie4g5qmf3phj5t019vjkq1o", "date": "2026-12-15", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 30}, {"note_id": "6b21156500000000280218cc", "title": "一年只能吃15天的粉玉草莓山竹千层", "note_type": "1", "author": "桃喜品质千层甜品店", "shop": "桃喜品质千层甜品店的店", "cat": "休闲零食", "third": "糕点/点心", "fid": "1040g2sg328pvvclk2ee05nqopb209feqqts7e8g", "date": "2026-12-15", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 31}, {"note_id": "6b251ccc0000000014020c57", "title": "老厂奶泡泡，杨枝甘露奶泡泡来啦，带果肉的", "note_type": "2", "author": "内蒙晨磊老师", "shop": "内蒙晨磊老师的店", "cat": "休闲零食", "third": "奶酪/乳制品", "fid": "1040g008328tejkeeic105p9jiquqmsssts0o8p0", "date": "2026-12-18", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 32}, {"note_id": "6b1f7dff000000000c00da08", "title": "做苹果派吧！当整个世界被雪覆盖", "note_type": "2", "author": "保罗厨房PAUL BAKERY", "shop": "保罗厨房PAUL BAKERY的店", "cat": "休闲零食", "third": "糕点/点心", "fid": "spectrum/1040g34o328oe9pfv2c10449ppmvuvvb6ofebrgg", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 33}, {"note_id": "6b1ff491000000000b005f4f", "title": "保持低皮质醇很重要：嚼这个就对了🍵", "note_type": "1", "author": "嚼点绿", "shop": "嚼点绿的店", "cat": "休闲零食", "third": "糖果零食/果冻/布丁", "fid": "notes_pre_post/1040g3k0328osr0b03i005pp4n23ndmetffkuq2o", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 34}, {"note_id": "6b1f66de000000002a004c37", "title": "🍜 到底是香精提味还是真添加蟹黄？", "note_type": "2", "author": "妙妙小吃屋", "shop": "妙妙小吃屋的店", "cat": "休闲零食", "third": "饼干/膨化", "fid": "1040g008328ob7k182c005qloo4l4ue05jod3jng", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 35}, {"note_id": "6b1f3c70000000000d03bdd7", "title": "控糖期巧克力脑袋的救赎！！", "note_type": "1", "author": "乐可可LEKEKE", "shop": "乐可可LEKEKE的店", "cat": "休闲零食", "third": "巧克力", "fid": "note_pre_post_uhdr/1040g3r8328o5ercg3i3g5qn80392eq0b055csc8", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 36}, {"note_id": "6b23492e000000000902fa57", "title": "夏威夷果上的那条缝到底是怎么来的呢……", "note_type": "2", "author": "小田解馋小铺日记", "shop": "梦梦零食屋的店", "cat": "休闲零食", "third": "山核桃/坚果/炒货", "fid": "1040g2sg328r7sgjmji0g5qia33v3vd01898u4j8", "date": "2026-12-17", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 37}, {"note_id": "6b1f836f000000000401a2b0", "title": "只有一个缺点：一年只卖一季❄️", "note_type": "1", "author": "一只liuliu", "shop": "一只liuliu的店", "cat": "休闲零食", "third": "巧克力", "fid": "notes_pre_post/1040g3k8328ob00lr2scg40ppgjva1tkvs57rs60", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 38}, {"note_id": "6b22361e000000000d0308c3", "title": "过年带回家的瓜子，亲戚都追着问链接", "note_type": "2", "author": "饼饼的零食口袋", "shop": "饼饼的零食口袋的店", "cat": "休闲零食", "third": "山核桃/坚果/炒货", "fid": "1040g008328qt06dl3i0g5qmb89o18l01gr6s32g", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 39}, {"note_id": "6b2142790000000014020b01", "title": "圣诞白脱夹心莎布蕾来咯～", "note_type": "1", "author": "宁波白房子咖啡", "shop": "白房子集1合店的店", "cat": "休闲零食", "third": "糕点/点心", "fid": "notes_pre_post/1040g3k0328q5c9c42g5g4a75uhqs6bgesv2opj8", "date": "2026-12-15", "plays": ["节令场景"], "carrier": "🖼️ 图文", "rank": 40}, {"note_id": "6b1fb729000000001003efb2", "title": "刷到的姐妹自己去填地址吧。。。。", "note_type": "1", "author": "胖胖很爱吃", "shop": "食鲜x优选的店", "cat": "休闲零食", "third": "糕点/点心", "fid": "1040g2sg328olafiuice05qnb3k418o01o7v7n3g", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 41}, {"note_id": "6b1fc9080000000028021152", "title": "粉玉草莓山竹千层少量上架，5折补给大家", "note_type": "1", "author": "桃喜千层", "shop": "桃喜品质千层甜品店的店", "cat": "休闲零食", "third": "糕点/点心", "fid": "notes_pre_post/1040g3k0328onabnlim205orpj36nrd891udrv88", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 42}, {"note_id": "6b23e00c000000001003ea76", "title": "粉玉草莓山竹是12限定，5折是今天限定😭", "note_type": "1", "author": "桃喜品质千层甜品店", "shop": "桃喜品质千层甜品店的店", "cat": "休闲零食", "third": "糕点/点心", "fid": "notes_pre_post/1040g3k8328sn4ou728905nqopb209feqehfr1ng", "date": "2026-12-17", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 43}, {"note_id": "6b24b32d000000000401a1fd", "title": "强哥推荐的坚果，你吃过吗？", "note_type": "2", "author": "韩要强现烤坚果", "shop": "韩要强现烤坚果的店", "cat": "休闲零食", "third": "山核桃/坚果/炒货", "fid": "1040g2sg328tfo1roiqe05nfo2etg82c7120iteo", "date": "2026-12-18", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 44}, {"note_id": "6b24eea0000000000d007ad8", "title": "太适合上班带饭了", "note_type": "1", "author": "食客准备", "shop": "食客准备的店", "cat": "休闲零食", "third": "糕点/点心", "fid": "1040g2sg328tf9jrk3a805p2hrafkmmpa1hiqb08", "date": "2026-12-18", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 45}, {"note_id": "6b1fb0000000000004025cd8", "title": "下雪了给大家推荐一些好吃的😋", "note_type": "2", "author": "鑫鑫家小超市", "shop": "鑫鑫家小超市的店", "cat": "休闲零食", "third": "米/面粉/杂粮", "fid": "1040g2sg328oke53g2cd05oha2uq41hib83sl7q0", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 46}, {"note_id": "6b1f94e5000000000901c717", "title": "夏威夷果那条缝是天生就有的吗……", "note_type": "2", "author": "麦麦很会吃", "shop": "梦梦零食屋的店", "cat": "休闲零食", "third": "山核桃/坚果/炒货", "fid": "1040g2sg328odnu8l2ieg5q22l4smr9oaa0ihpho", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 47}, {"note_id": "6b23923100000000140192a9", "title": "抱歉了大家！车厘子山竹奶冻5折很快结束", "note_type": "1", "author": "桃喜品质千层甜品店", "shop": "桃喜品质千层甜品店的店", "cat": "休闲零食", "third": "低温糕点", "fid": "notes_pre_post/1040g3k8328sdlge4ia005nqopb209feqmi23ieg", "date": "2026-12-17", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 48}, {"note_id": "6b22980a0000000004018cc7", "title": "强哥真诚推荐|原味烤芒果干，你吃过吗", "note_type": "2", "author": "韩要强现烤坚果", "shop": "韩要强现烤坚果的店", "cat": "休闲零食", "third": "蜜饯/枣类/梅/果干/冻干", "fid": "1040g2sg328rf0nopj2e05nfo2etg82c7o4p3bgg", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 49}, {"note_id": "6b2152a6000000002501cbd0", "title": "车厘子山竹是12限定，5折是今日限定", "note_type": "1", "author": "桃喜千层", "shop": "桃喜品质千层甜品店的店", "cat": "休闲零食", "third": "低温糕点", "fid": "notes_pre_post/1040g3k0328q1m8n33k305orpj36nrd895vq2nbg", "date": "2026-12-15", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 50}, {"note_id": "6b2104d50000000016008541", "title": "还是少量有货，牛腱子筋，", "note_type": "2", "author": "通辽牛肉干(刚哥纯手工)", "shop": "通辽牛肉干(刚哥纯手工)的店", "cat": "休闲零食", "third": "肉干/肉脯/卤味零食", "fid": "1040g2sg328pu1a40iidg5p1rm62452k3nsu70e8", "date": "2026-12-15", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 51}, {"note_id": "6b24b888000000001100f161", "title": "热巧克力礼盒 | 错过直播的不要错过上架了", "note_type": "1", "author": "白房子咖啡", "shop": "白房子咖啡的店", "cat": "休闲零食", "third": "糕点/点心", "fid": "notes_pre_post/1040g3k8328thlr35jmb04a7jurmgggu5r5uqkpg", "date": "2026-12-18", "plays": ["礼赠场景"], "carrier": "🖼️ 图文", "rank": 52}, {"note_id": "6b223189000000002a00f429", "title": "粉玉草莓山竹千层上架即是告别👋", "note_type": "1", "author": "桃喜品质千层甜品店", "shop": "桃喜品质千层甜品店的店", "cat": "休闲零食", "third": "糕点/点心", "fid": "notes_pre_post/1040g3k0328r2k2032e5g5nqopb209fequic8ao0", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 53}, {"note_id": "6b1e5d280000000013004c88", "title": "圣诞限定奶酪拼盘✅发货情况汇报！！！", "note_type": "2", "author": "奶酪猴子Cheese Monkey", "shop": "奶酪猴子Cheese Monkey的店", "cat": "休闲零食", "third": "奶酪/乳制品", "fid": "1040g008328n9tjpriu005n43ee24i2kqgn8c530", "date": "2026-12-14", "plays": ["节令场景"], "carrier": "▶️ 视频", "rank": 54}, {"note_id": "6b24cb6c000000000d004513", "title": "我不允许还有人没有买到80元金袋瑞士莲😍", "note_type": "1", "author": "进口巧克力瑞士莲", "shop": "进口巧克力瑞士莲的店", "cat": "休闲零食", "third": "巧克力", "fid": "1040g008328tk05tk3a005qorqcicsefvrtnbf4g", "date": "2026-12-18", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 55}, {"note_id": "6b22780c000000000401845a", "title": "官宣｜瑞士莲入驻小红书600g福利价格来袭!!!", "note_type": "1", "author": "瑞士莲进口巧克力", "shop": "瑞士莲进口巧克力的店", "cat": "休闲零食", "third": "巧克力", "fid": "notes_pre_post/1040g3k0328rb8fgd32e05pvndss44o6oq1ibmg0", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 56}, {"note_id": "6b1f9e6c000000002501e1c1", "title": "圣诞节送礼最不可错过的Nabi同款巧克力", "note_type": "2", "author": "Lecire乐希瑞巧克力", "shop": "Lecire乐希瑞巧克力旗舰店", "cat": "休闲零食", "third": "巧克力", "fid": "frame/2/110/0/01eb1f9b35338cae001000000001a273765746_0.jpg", "date": "2026-12-14", "plays": ["礼赠场景", "节令场景"], "carrier": "▶️ 视频", "rank": 57}, {"note_id": "6b22b00a00000000120389b4", "title": "微瑕的5折粉玉草莓山竹千层", "note_type": "1", "author": "不知名桃子", "shop": "桃喜品质千层甜品店的店", "cat": "休闲零食", "third": "低温糕点", "fid": "1040g008328rhu5243ib05qcsvoeo9bt80c3rvno", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 58}, {"note_id": "6b20ff7d00000000120396ea", "title": "现在的 00 后对 6 块钱有概念吗", "note_type": "1", "author": "生巧饼饼🍪", "shop": "云顶食仓的店", "cat": "休闲零食", "third": "巧克力", "fid": "1040g2sg328pj2mna3ieg5qdgnvlslg2a2i37lq0", "date": "2026-12-15", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 59}, {"note_id": "6b1fa8be000000000e001e3f", "title": "牛板筋太好吃了！能不能出个小包装？", "note_type": "2", "author": "延边广播电视台", "shop": "延甄优选的店", "cat": "休闲零食", "third": "肉干/肉脯/卤味零食", "fid": "spectrum/1040g34o328ojif7v2g105q75utuea1fpkfmr7ho", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 60}], "sauce": [{"note_id": "6b20e34a000000000a03ed16", "title": "中餐厅同款泰下饭酱！", "note_type": "2", "author": "林大厨有好料", "shop": "巍绝的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "spectrum/1040g0k0328pptmbm2c005po4kdg7ccnv6vekef8", "date": "2026-12-15", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 1}, {"note_id": "6b20e4fc0000000014020c4f", "title": "自然农法手工鲜味噌酱上新！", "note_type": "1", "author": "山野发酵", "shop": "山野发酵的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "note_pre_post_uhdr/1040g3r0328ppmbu3i800401ef5ramsfkjb6a9m0", "date": "2026-12-15", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 2}, {"note_id": "6b20ed19000000000902ceb8", "title": "刷到的姐妹自己去填地址吧。。", "note_type": "1", "author": "余小厨", "shop": "余小厨的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "spectrum/1040g0k0328pr2hke2g005qgmo6fgga005dd781o", "date": "2026-12-15", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 3}, {"note_id": "6b1fb5ac000000000902d0c2", "title": "双 12 返场最后一批 🚨椰子油只剩 150 单", "note_type": "1", "author": "COCO&VOVO", "shop": "COCO&VOVO旗舰店", "cat": "粮油调味", "third": "食用油/调味油", "fid": "notes_pre_post/1040g3k8328ol11qjja005p6m06bghp0l7cjeqkg", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 4}, {"note_id": "6b1f9b87000000000902df82", "title": "米香年糕2条尝鲜装，小分量独居一人食更省心", "note_type": "1", "author": "南食召食品", "shop": "南食召食品旗舰店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "notes_pre_post/1040g3k0328ohqce8ji305ohhijv41npsufglmgo", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 5}, {"note_id": "6b2123b8000000000b007e36", "title": "为什么国内超市里的味噌总有“食用酒精”？", "note_type": "1", "author": "山野发酵", "shop": "山野发酵的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "notes_pre_post/1040g3k8328q164nqia70401ef5ramsfkuqu1lao", "date": "2026-12-15", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 6}, {"note_id": "6b24c1e6000000000e0002fe", "title": "", "note_type": "2", "author": "杰淇妈妈要努力", "shop": "杰淇妈妈要努力的店", "cat": "粮油调味", "third": "食用油/调味油", "fid": "1040g008328tir7ukik5g5o5f7ot089c8mavr780", "date": "2026-12-18", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 7}, {"note_id": "6b2522ce000000000902d89a", "title": "👇👇👇👇", "note_type": "2", "author": "俊峰", "shop": "增益严选的店", "cat": "粮油调味", "third": "食用油/调味油", "fid": "1040g008328tun7l93m6g5pgmb53guamcjlrc058", "date": "2026-12-18", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 8}, {"note_id": "6b1fafc2000000000c00c818", "title": "中餐厅联名泰下饭酱，拌饭、拌面，香迷糊了", "note_type": "2", "author": "林大厨有好料", "shop": "巍绝的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "spectrum/1040g0k0328ok434nia005po4kdg7ccnv6jedtbo", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 9}, {"note_id": "6b20d8a30000000016009cdc", "title": "口气真没了！阿雅椰子油漱口太绝了！", "note_type": "2", "author": "COCO&VOVO", "shop": "COCO&VOVO旗舰店", "cat": "粮油调味", "third": "食用油/调味油", "fid": "1040g2sg328ol11qk2ie05p6m06bghp0l4dool1g", "date": "2026-12-15", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 10}, {"note_id": "6b23b895000000000602615f", "title": "每天3杯，改变饮食结构，惊喜不断！", "note_type": "1", "author": "金欣有机纯鲜椰油", "shop": "金欣有机纯鲜椰油的店", "cat": "粮油调味", "third": "食用油/调味油", "fid": "1040g2sg328sifio02o6g5og4g43k139o1u01qmg", "date": "2026-12-17", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 11}, {"note_id": "6b2268d20000000028010dc8", "title": "炸的干干香香的油鸡枞，炒饭无敌了！", "note_type": "1", "author": "撷食记", "shop": "撷食记的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "notes_pre_post/1040g3k8328r6mvdf2icg5odi2cv8c5gkaiem4co", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 12}, {"note_id": "6b1fc6d4000000000202f760", "title": "双12活动打包中，别着急哦", "note_type": "1", "author": "回村啃老山茶油", "shop": "回村啃老山茶油的店", "cat": "粮油调味", "third": "食用油/调味油", "fid": "notes_uhdr/1040g3qo328on8eao2c705olohermd9feicu8q98", "date": "2026-12-14", "plays": ["价格/促销"], "carrier": "🖼️ 图文", "rank": 13}, {"note_id": "6b222803000000000202c5ca", "title": "都领到了吗！今天的快乐是Mamiya给的！", "note_type": "1", "author": "Mamiya的熊熊", "shop": "Mamiya旗舰店", "cat": "粮油调味", "third": "烘焙原料/辅料/半成品/食品添加剂", "fid": "notes_pre_post/1040g3k8328pp1vbkio2g5nujj3t0915s2gmlhd8", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 14}, {"note_id": "6b22647f000000000902f0ee", "title": "每天3杯，改变饮食结构，惊喜不断！", "note_type": "1", "author": "金欣有机纯鲜椰油", "shop": "金欣有机纯鲜椰油的店", "cat": "粮油调味", "third": "食用油/调味油", "fid": "1040g008328r8u099io6g5og4g43k139ook14hc8", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 15}, {"note_id": "6b22542e000000000f0311b9", "title": "🚨双 12 返场清仓｜椰子油卖完即下架", "note_type": "1", "author": "COCO&VOVO", "shop": "COCO&VOVO旗舰店", "cat": "粮油调味", "third": "食用油/调味油", "fid": "notes_pre_post/1040g3k8328r6vdp3ji705p6m06bghp0lagbu3l0", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 16}, {"note_id": "6b1f81f9000000001203816b", "title": "送早餐机）10分钟做小熊松饼，比甜品店好吃", "note_type": "2", "author": "Mamiya 朝食日志", "shop": "Mamiya旗舰店", "cat": "粮油调味", "third": "烘焙原料/辅料/半成品/食品添加剂", "fid": "spectrum/1040g0k0328oeikrk2a005nlfh6m08r3ns09pclo", "date": "2026-12-14", "plays": ["礼赠场景", "赠品钩子"], "carrier": "▶️ 视频", "rank": 17}, {"note_id": "6b20ff98000000000401d3d8", "title": "年终市集｜囤几罐云南菌子下饭拌面", "note_type": "1", "author": "撷食记", "shop": "撷食记的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "notes_pre_post/1040g3k8328pt6st6iibg5odi2cv8c5gkjdfjvmg", "date": "2026-12-15", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 18}, {"note_id": "6b20fe3b000000000b0078b5", "title": "有了它，多睡10分钟也能吃上满分早餐💯", "note_type": "1", "author": "city'super", "shop": "city'super的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "spectrum/1040g34o328pt3cpt280g5q1mdh76r9apcifv17o", "date": "2026-12-15", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 19}, {"note_id": "6b24ce39000000000d03af21", "title": "果香浓郁，酸辣开胃，树番茄酱怎么做都好吃", "note_type": "2", "author": "滇西小哥", "shop": "滇西小哥的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "spectrum/1040g34o328tkatod2e105nl7mdd080q7i9onn2g", "date": "2026-12-18", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 20}, {"note_id": "6b2236db0000000004019f37", "title": "早餐两件套，馒头抹腐乳，那叫一个香啊", "note_type": "1", "author": "南食召食品", "shop": "南食召食品旗舰店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "spectrum/1040g34o328r3civm2a105ohhijv41npsvom37lg", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 21}, {"note_id": "6b20d721000000000902fef9", "title": "小红书的流量真好！！！每天都有大单", "note_type": "1", "author": "无辣不欢女士", "shop": "无辣不欢女士的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "1040g2sg328po850q3il05oiaakck1eenuu2qdpg", "date": "2026-12-15", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 22}, {"note_id": "6b24ef32000000000f02a8f5", "title": "白米饭的隐藏神仙搭档！蟹黄油加单了", "note_type": "1", "author": "三餐爸爸食养", "shop": "三餐爸爸食养的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "notes_pre_post/1040g3k8328tmjo1tiqag5qfs2lmg8v00esc3dgo", "date": "2026-12-18", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 23}, {"note_id": "6b2211ec0000000009018528", "title": "我家美国🇺🇸客人就爱说点大实话……", "note_type": "1", "author": "无辣不欢女士", "shop": "无辣不欢女士的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "notes_uhdr/1040g3qo328qutjqb3a705oiaakck1eenrjog5q8", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 24}, {"note_id": "6b24c49800000000090161fc", "title": "谢谢小红书🙏吃到了5w➕的抄手调料！", "note_type": "1", "author": "无辣不欢女士", "shop": "无辣不欢女士的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "1040g2sg328tj2kemiu705oiaakck1een0kedk9g", "date": "2026-12-18", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 25}, {"note_id": "6b1fb1c2000000000f02baf3", "title": "橄榄油结晶啦 先别急", "note_type": "1", "author": "奥莱奥原生", "shop": "奥莱奥原生旗舰店", "cat": "粮油调味", "third": "食用油/调味油", "fid": "note_pre_post_uhdr/1040g3r0328okjj78j6005ocdsr5odd0f5qti7lg", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 26}, {"note_id": "6b23a85e000000000901d0b9", "title": "被夸爆了！帕姐这罐简直是减脂期宝藏甜品酱", "note_type": "1", "author": "帕梅拉naturallyPAM官方账号", "shop": "Clean Circle的海外店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "notes_pre_post/1040g3k0328sggehbjae05o0nmc6g9aeplpp54so", "date": "2026-12-17", "plays": ["健康养生"], "carrier": "🖼️ 图文", "rank": 27}, {"note_id": "6b1fd463000000001203f485", "title": "吃了一个月 没杀人", "note_type": "1", "author": "瀞瀞吃不胖", "shop": "冰清食养的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "notes_pre_post/1040g3k0328nhra8bj2305q8828sdtrr9equosk0", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 28}, {"note_id": "6b2259110000000028011388", "title": "素食者吃到这一锅，真的会开心好久!!!", "note_type": "1", "author": "三漫陀Vegan纯素素食", "shop": "三漫陀Vegan纯素素食的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "spectrum/1040g0k0328r7hpp12g005orq72o7rifht2keu98", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 29}, {"note_id": "6b222625000000001b02a500", "title": "做简单好吃的黄桃罐头，配料表就4样", "note_type": "1", "author": "南食召食品", "shop": "南食召食品旗舰店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "spectrum/1040g34o328r1ar6aiejg5ohhijv41npsqt5s5vg", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 30}, {"note_id": "6b1f55810000000026013239", "title": "一分钟做好娃的早餐！多睡半小时不是梦~", "note_type": "2", "author": "mamiya安心店铺", "shop": "Mamiya旗舰店", "cat": "粮油调味", "third": "烘焙原料/辅料/半成品/食品添加剂", "fid": "1040g2sg328o9ae1pioe05ng04icg8n0q9u1j8v0", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 31}, {"note_id": "6b201135000000000a03cd12", "title": "说太辣的不能退哈！爆辣不是一般的辣！", "note_type": "1", "author": "晴晴小辣猪", "shop": "晴晴小辣猪的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "notes_pre_post/1040g3k0328p05j7n2k005p64dpkip14mi2p3cs0", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 32}, {"note_id": "6b24f1cd000000002501fd83", "title": "山茶油，真的好用吗？", "note_type": "1", "author": "回村啃老山茶油", "shop": "回村啃老山茶油的店", "cat": "粮油调味", "third": "食用油/调味油", "fid": "notes_uhdr/1040g3qo328tontkn2c005olohermd9febaj18q0", "date": "2026-12-18", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 33}, {"note_id": "6b227a28000000000d0317b3", "title": "袁记云饺拌上咱们牛肉酱真香上加香😭", "note_type": "2", "author": "小孟阿姨家的吃货女儿", "shop": "小孟阿姨家的吃货女儿的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "1040g2sg328rbcls2io705qcdq4aocth7rte9vb0", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 34}, {"note_id": "6b1fbb2c000000000401edab", "title": "这个味道才配得上冬天🍲", "note_type": "2", "author": "讨师的小店", "shop": "讨师的小店的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "1040g008328olhumf2g004a1b3mb743nf7mt6ohg", "date": "2026-12-14", "plays": ["节令场景"], "carrier": "▶️ 视频", "rank": 35}, {"note_id": "6b250cd20000000029013a77", "title": "爱上傣味了，火烧树番茄喃咪酸酸辣辣好上头", "note_type": "1", "author": "撷食记", "shop": "撷食记的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "notes_pre_post/1040g3k8328trqiis2ic05odi2cv8c5gkh5rccoo", "date": "2026-12-18", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 36}, {"note_id": "6b235bdb000000000401b30b", "title": "算是在小红书花过最值的4块钱！！！", "note_type": "1", "author": "咖皇咖喱", "shop": "咖皇旗舰店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "notes_pre_post/1040g3k8328s6r2pbik705pvm561j9dff3qi9o80", "date": "2026-12-17", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 37}, {"note_id": "6b214683000000000901f572", "title": "我们山茶油干净是🈶原因的！", "note_type": "2", "author": "花花山茶油", "shop": "花花山茶油的店", "cat": "粮油调味", "third": "食用油/调味油", "fid": "1040g2sg328pu7s6h3iig5p8416kls0ur9qqi1mg", "date": "2026-12-15", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 38}, {"note_id": "6b23a2770000000004025b05", "title": "吃面的时候配一小块香椿腐乳，很香", "note_type": "1", "author": "撷食记", "shop": "撷食记的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "notes_pre_post/1040g3k8328sfnjnv3i8g5odi2cv8c5gkt5r8g2o", "date": "2026-12-17", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 39}, {"note_id": "6b1f8b9700000000280239f1", "title": "云南这口菌香，试过就念念不忘", "note_type": "1", "author": "撷食记", "shop": "撷食记的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "notes_pre_post/1040g3k0328ofud0i2i205odi2cv8c5gk6fjbnoo", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 40}, {"note_id": "6b24bb24000000000a03f002", "title": "巨多，一个排空💩方法", "note_type": "1", "author": "金欣爱养生", "shop": "金欣有机纯鲜椰油的店", "cat": "粮油调味", "third": "食用油/调味油", "fid": "notes_pre_post/1040g3k0328ti2och2k004a4t1bkm02dp0u4vd50", "date": "2026-12-18", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 41}, {"note_id": "6b2240c8000000002a00e508", "title": "一年一季的手工麦芽糖终于来了", "note_type": "2", "author": "极客农场", "shop": "极客农场旗舰店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "spectrum/1040g0k0328r4fikcie005n7vdqhlv6crhme54d8", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 42}, {"note_id": "6b2276a6000000000401ee29", "title": "太明白你们想要的鸡枞菌美食👍👍", "note_type": "1", "author": "张张美食分享呀", "shop": "张张美食分享呀的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "1040g2sg328r774d72u905pj6c6n3cv902vceue8", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 43}, {"note_id": "6b210b2300000000280232be", "title": "浓汤的高级感，藏在一滴Laudemio新鲜翠绿中", "note_type": "1", "author": "Laudemio劳德米欧", "shop": "Laudemio劳德米欧的店", "cat": "粮油调味", "third": "食用油/调味油", "fid": "notes_pre_post/1040g3k0328pto4tuio005qevk9ld5rlo5q3tvio", "date": "2026-12-15", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 44}, {"note_id": "6b22257b000000000e0011e9", "title": "高桥佳子巧克力埃及盐", "note_type": "1", "author": "NG SUPPLY", "shop": "NG SUPPLY的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "ark_notes/104104eo328r17de02o06kfrdesjps00000000046h52r2", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 45}, {"note_id": "6b1fd98d00000000280122f7", "title": "", "note_type": "2", "author": "新天丰美食记", "shop": "新天丰美食记的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "1040g2sg328opfgo62ak05nuc7u8gblnomtglqjg", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 46}, {"note_id": "6b1f479e00000000150250c4", "title": "悄悄告诉大家！送完这波早餐机就不送了🤫", "note_type": "1", "author": "Mamiya", "shop": "Mamiya旗舰店", "cat": "粮油调味", "third": "烘焙原料/辅料/半成品/食品添加剂", "fid": "notes_pre_post/1040g3k8328n8meugiu8g5omorn6gg6a6u43e9sg", "date": "2026-12-14", "plays": ["礼赠场景", "赠品钩子"], "carrier": "🖼️ 图文", "rank": 47}, {"note_id": "6b210e9c0000000009019d6f", "title": "妈咪呀的赠品早餐机领到了！！（是真送！！", "note_type": "1", "author": "mamiya安心店铺", "shop": "Mamiya旗舰店", "cat": "粮油调味", "third": "烘焙原料/辅料/半成品/食品添加剂", "fid": "notes_pre_post/1040g3k0328pup14k2o2g5ng04icg8n0q23abpm0", "date": "2026-12-15", "plays": ["礼赠场景", "赠品钩子"], "carrier": "🖼️ 图文", "rank": 48}, {"note_id": "6b264a39000000001003e733", "title": "水煮菜最爱的蘸水搭子，热量超友好番茄辣酱", "note_type": "1", "author": "撷食记", "shop": "撷食记的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "notes_pre_post/1040g3k8328v2l27ajaa05odi2cv8c5gk3n0tmb0", "date": "2026-12-19", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 49}, {"note_id": "6b1eafef000000000401a88b", "title": "吃了麦芽糖棒棒糖，上火了，嗓子疼长泡了‼️", "note_type": "2", "author": "熬麦芽糖的菜菜羊", "shop": "熬麦芽糖的菜菜羊的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "spectrum/1040g0k0328nl3qv0ig005nc0qv6g93n600odkpo", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 50}, {"note_id": "6b1fc09b000000002503a7d8", "title": "好喜欢这样干净清爽的水煮菜蘸水搭配", "note_type": "1", "author": "撷食记", "shop": "撷食记的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "notes_pre_post/1040g3k0328omej9pii005odi2cv8c5gkarmdas8", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 51}, {"note_id": "6b243b51000000000902d889", "title": "5L油放哪个柜子，我试了三个位置_B", "note_type": "2", "author": "特莉娜", "shop": "特莉娜食用油旗舰店", "cat": "粮油调味", "third": "食用油/调味油", "fid": "spectrum/1040g0k0328t2e1fs28005pqmncen3a2c9eebtj0", "date": "2026-12-18", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 52}, {"note_id": "6b242d73000000001203dfd4", "title": "5L大桶油的批号，我翻到瓶底看_D", "note_type": "2", "author": "特莉娜", "shop": "特莉娜食用油旗舰店", "cat": "粮油调味", "third": "食用油/调味油", "fid": "spectrum/1040g0k0328t0k4072e005pqmncen3a2c13nj3l8", "date": "2026-12-18", "plays": ["品类爆款"], "carrier": "▶️ 视频", "rank": 53}, {"note_id": "6b1f6c050000000026013d93", "title": "一家只卖正品法芙娜的小店", "note_type": "1", "author": "初甜烘焙原料", "shop": "初甜烘焙原料的店", "cat": "粮油调味", "third": "烘焙原料/辅料/半成品/食品添加剂", "fid": "1040g008328oc3ekf2i0049dqdodj4djdjid7lm8", "date": "2026-12-14", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 54}, {"note_id": "6b23776e00000000130055f0", "title": "什么大鱼大肉，也不如这碗热汤饭落胃", "note_type": "1", "author": "南食召食品", "shop": "南食召食品旗舰店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "spectrum/1040g0k0328safc5nia005ohhijv41npsonhif38", "date": "2026-12-17", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 55}, {"note_id": "6b253038000000001201c307", "title": "因为是冷榨山茶油，被大爷嫌弃了……", "note_type": "1", "author": "花花山茶油", "shop": "花花山茶油的店", "cat": "粮油调味", "third": "食用油/调味油", "fid": "note_pre_post_uhdr/1040g3r0328tuf66niu5g5p8416kls0urt4obiig", "date": "2026-12-18", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 56}, {"note_id": "6b2258c5000000002501e457", "title": "私房冲！迪拜软曲奇流量密码｜喜悦开心果酱", "note_type": "1", "author": "喜悦酱JoyfulNut", "shop": "喜悦酱JoyfulNut的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "spectrum/1040g0k0328r7j89ri8004b7bf1usmv0r8ihjlj0", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 57}, {"note_id": "6b24ed28000000000401b140", "title": "全部都是新鲜原料，像家庭现炒一样锅气足", "note_type": "1", "author": "南食召食品", "shop": "南食召食品旗舰店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "spectrum/1040g0k0328to3s4s2g005ohhijv41npsvpfhtj8", "date": "2026-12-18", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 58}, {"note_id": "6b20ad8b000000002a00cfd0", "title": "冬天最爱在家煮火锅🍲", "note_type": "1", "author": "临江门天桥老火锅底料", "shop": "临江门天桥老火锅底料的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "note_pre_post_uhdr/1040g3r0328pj6mj72o005prmleb63mbl6p6edu8", "date": "2026-12-15", "plays": ["节令场景"], "carrier": "🖼️ 图文", "rank": 59}, {"note_id": "6b227afe0000000028010a76", "title": "买味噌酱，内行的人为什么要看“割糀”指标？", "note_type": "1", "author": "山野发酵", "shop": "山野发酵的店", "cat": "粮油调味", "third": "调味品/果酱/沙拉", "fid": "notes_pre_post/1040g3k0328rb6002ie00401ef5ramsfkh68g1bg", "date": "2026-12-16", "plays": ["品类爆款"], "carrier": "🖼️ 图文", "rank": 60}]}
+
+const TAGS = {"snack": ["夏威夷果开壳内容爆炸（9篇）", "糕点/点心18席领跑", "榜首 9.5 万刷新纪录"], "sauce": ["调味品/果酱/沙拉主力（38席）", "综艺同款酱断层夺冠 1.8 万", "食用油续热（16席）"]};
+const INSIGHTS = {"snack": "本周上榜集中在 糕点/点心（18 席）、山核桃/坚果/炒货（17 席）、巧克力（8 席）；榜首「🔓夏威夷果开壳自由！原来只差这一…」以 9.5 万刷新零食榜纪录，山核桃/坚果/炒货17席反超低温糕点。 另有 6 个店铺一周多篇上榜，属于持续输出型，可重点参考它们的更新节奏与选题密度。", "sauce": "本周上榜集中在 调味品/果酱/沙拉（38 席）、食用油/调味油（16 席）、烘焙原料/辅料/半成品/食品添加剂（6 席）；榜首 1.8 万断层领跑（第二名 3676），食用油连续第二周 6 席。 另有 11 个店铺一周多篇上榜，可重点参考它们的更新节奏与选题密度。"};
+
+function imgUrl(fid, w=540){
+  if(!fid) return '';
+  return 'https://sns-na-i1.xhscdn.com/' + fid + '?imageView2/2/w/' + w + '/format/jpg';
+}
+function coverFail(img){
+  img.onerror = null;
+  if (!img.dataset.retried) {
+    img.dataset.retried = '1';
+    img.src = 'https://sns-img-qc.xhscdn.com/' + img.src.split('xhscdn.com/')[1];
+    return;
+  }
+  var d = document.createElement('div');
+  d.className = 'cover-fallback';
+  d.textContent = '封面已失效';
+  if (img.parentNode) img.parentNode.replaceChild(d, img);
+}
+function noteUrl(id){ return 'https://www.xiaohongshu.com/explore/' + id; }
+function rankCls(n){ return n===1?'rank-gold':(n===2?'rank-silver':(n===3?'rank-bronze':'')); }
+
+function cardHtml(n){
+  var pills = (n.plays||[]).map(function(p){ return '<span class="factor-pill">'+p+'</span>'; }).join('');
+  return '<a href="'+noteUrl(n.note_id)+'" target="_blank" rel="noopener" class="note-card">' +
+    '<div style="position:relative;">' +
+      '<img class="note-cover" src="'+imgUrl(n.fid)+'" alt="" onerror="coverFail(this)">' +
+      '<div class="card-rank '+rankCls(n.rank)+'">'+n.rank+'</div>' +
+    '</div>' +
+    '<div class="note-body">' +
+      '<div class="note-title">'+(n.title||'').replace(/</g,'&lt;')+'</div>' +
+      '<div class="card-shop">'+(n.shop||('@'+(n.author||'')))+'</div>' +
+      '<div class="card-factors">'+pills+'<span class="carrier-badge">'+n.carrier+'</span></div>' +
+      '<div class="note-stat">📅 '+n.date+'</div>' +
+    '</div></a>';
+}
+
+var root = document.getElementById('sections');
+GROUPS.forEach(function(g){
+  var list = DATA[g.key] || [];
+  if(!list.length) return;
+  var sec = document.createElement('section');
+  sec.className = 'cat-section';
+  sec.dataset.key = g.key;
+  var chips = (TAGS[g.key]||[]).map(function(t){ return '<span class="cat-tag-chip">'+t+'</span>'; }).join('');
+  sec.innerHTML =
+    '<div class="cat-head"><h2>'+g.icon+' '+g.name+' TOP'+list.length+'</h2>' +
+      '<span class="cat-sub">'+g.desc+'</span></div>' +
+    '<div class="cat-tags">'+chips+'</div>' +
+    '<div class="cat-insight"><b>🔍 '+g.name+' · 当周洞察：</b>'+(INSIGHTS[g.key]||'')+'</div>' +
+    '<div class="note-grid">'+list.map(cardHtml).join('')+'</div>';
+  root.appendChild(sec);
+});
+
+// ---- sticky tabs ----
+var total = GROUPS.reduce(function(a,g){ return a + (DATA[g.key]||[]).length; }, 0);
+var TABS = [{key:'all', label:'🍂 全部', n: total}].concat(
+  GROUPS.filter(function(g){ return (DATA[g.key]||[]).length; })
+        .map(function(g){ return {key:g.key, label:g.icon+' '+g.name, n:(DATA[g.key]||[]).length}; })
+);
+var bar = document.getElementById('tabbar');
+TABS.forEach(function(t, idx){
+  var b = document.createElement('button');
+  b.className = 'tab-btn' + (idx===0 ? ' on' : '');
+  b.textContent = t.label + ' (' + t.n + ')';
+  b.onclick = function(){
+    [].forEach.call(bar.children, function(c){ c.classList.remove('on'); });
+    b.classList.add('on');
+    [].forEach.call(document.querySelectorAll('.cat-section'), function(sec){
+      sec.classList.toggle('hide', !(t.key==='all' || sec.dataset.key===t.key));
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
+  };
+  bar.appendChild(b);
+});
+
+</script>
+</body>
+</html>
